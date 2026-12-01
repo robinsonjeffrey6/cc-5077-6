@@ -13,6 +13,12 @@
 //                                [--policy broadcast-safe|strict|rough-pass]
 //                                [--faults]
 //   node src/cli/aes3.js inspect <file.bin> [--order lsb|msb]
+//                                [--policy broadcast-safe|strict|rough-pass|clip-audition]
+//                                [--truth samples/truth/<id>.json]
+//
+// Sample catalog maintenance lives in `npm run samples:build|samples:check`
+// (tools/maintain.mjs); this inspect command is the auxiliary entry for one
+// published baseband file.
 //
 // The baseband file format is raw 4-byte-per-subframe, 8 bytes per frame.
 
@@ -21,6 +27,8 @@ import { generateBaseband } from '../core/generate.js';
 import { parseBaseband, renderChannels, compareRecovery, policyById, POLICIES } from '../core/parser.js';
 import { reencode, verifyReencode } from '../core/reencode.js';
 import { encodeWav } from '../core/wav.js';
+import { interpretationReport, compareFrameTruth } from '../core/maintenance.js';
+import path from 'node:path';
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -82,20 +90,63 @@ function cmdDemo() {
   console.log(`Wrote ${out}`);
 }
 
+function printWordLengthPlan(parsed) {
+  const plan = parsed.wordLengthPlan;
+  if (!plan) return;
+  console.log('Word-length plan (block-boundary gated):');
+  for (const ch of ['A', 'B']) {
+    const cp = plan.channels[ch];
+    if (!cp) { console.log(`  ${ch}: (no plan)`); continue; }
+    for (const t of cp.transitions) {
+      console.log(`  ${ch}: ${t.fromWordBits}->${t.toWordBits} released at reliable block boundary frame ${t.boundaryFrame} (block ${t.blockIndex}) [${t.basis}]`);
+    }
+    if (cp.undetermined) {
+      const u = cp.undetermined;
+      const provisional = cp.segments.find((s) => s.state === 'provisional')?.wordBits ?? plan.provisionalWordBits;
+      console.log(`  ${ch}: word length 解释未定 / UNDETERMINED (frames ${u.firstFrame}..${u.lastFrame}, ${u.frameCount} frames): ${u.reason}`);
+      console.log(`  ${ch}: audition uses provisional ${provisional}-bit width (not a confirmed word length)`);
+    }
+    if (!cp.transitions.length && !cp.undetermined) {
+      const established = cp.segments.filter((s) => s.state === 'established').map((s) => `${s.wordBits}-bit@block${s.blockIndex}`);
+      const carried = cp.segments.filter((s) => s.state === 'carried').map((s) => `${s.wordBits}-bit(carry)@block${s.blockIndex}`);
+      console.log(`  ${ch}: established ${established.join(', ') || '—'}${carried.length ? `; carried ${carried.join(', ')}` : ''}`);
+    }
+  }
+}
+
 function cmdInspect() {
   const file = process.argv[3];
   if (!file) {
-    console.error('usage: aes3.js inspect <file.bin> [--order lsb|msb]');
+    console.error('usage: aes3.js inspect <file.bin> [--order lsb|msb] [--policy broadcast-safe|strict|rough-pass|clip-audition] [--truth <truth.json>]');
     process.exit(2);
   }
   const bytes = new Uint8Array(readFileSync(file));
   const order = arg('order', undefined);
-  const parsed = parseBaseband(bytes, order ? { order } : {});
-  console.log(`File: ${file} (${bytes.length} bytes), order ${parsed.order}`);
+  const policy = policyById(arg('policy', 'broadcast-safe'));
+  const parsed = parseBaseband(bytes, { ...(order ? { order } : {}), policy });
+  console.log(`File: ${file} (${bytes.length} bytes), order ${parsed.order}, policy ${policy.id}`);
   console.log(`Channel A`); console.log(summarizeStatus(parsed.activeStatus.A));
   console.log(`Channel B`); console.log(summarizeStatus(parsed.activeStatus.B));
   console.log(`Frames recovered: ${parsed.stats.frames}`);
   console.log(`Parity errors: ${parsed.stats.parityErrors}, invalid: ${parsed.stats.invalidFrames}, blocks: A=${parsed.stats.channelBlocks.A} B=${parsed.stats.channelBlocks.B}`);
+  printWordLengthPlan(parsed);
+
+  const truthPath = arg('truth', undefined);
+  let truthCheck = null;
+  if (truthPath) {
+    const truth = JSON.parse(readFileSync(path.resolve(truthPath), 'utf8'));
+    truthCheck = compareFrameTruth(parsed, truth);
+    console.log(`Truth cross-check (${truthPath}): PCM ${truthCheck.pcm.mismatchCount} mismatch(es)/${truthCheck.pcm.checked}, V ${truthCheck.validity.mismatchCount} mismatch(es)/${truthCheck.validity.checked}`);
+    if (truthCheck.firstError) console.log(`  first error: ${JSON.stringify(truthCheck.firstError)}`);
+  }
+
+  const report = interpretationReport(parsed, truthCheck);
+  if (report.anomalies.length) {
+    console.log('Interpretation anomalies:');
+    for (const a of report.anomalies) console.log(`  [${a.category}/${a.code}/${a.level}] ${a.text}`);
+  } else {
+    console.log('Interpretation anomalies: none');
+  }
 }
 
 function main() {

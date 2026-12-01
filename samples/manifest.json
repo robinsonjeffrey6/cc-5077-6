@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/sample-kit.mjs (npm run samples:build)",
+  "format": "raw IEC 60958/AES3 baseband, 4 bytes per subframe, 8 bytes per frame, little-endian subframe words",
+  "samples": [
+    {
+      "id": "canonical-format",
+      "file": "canonical-format.bin",
+      "bytes": 3072,
+      "sha256": "9a79a7c2ba75cc0a6f7ea934f0a085cba5cf8f23d2c417d56a955bc653b6547e",
+      "order": "lsb",
+      "truthFile": "truth/canonical-format.json",
+      "kind": "canonical",
+      "description": "Hand-picked PCM pattern backing the docs/format-conventions.md executable examples",
+      "expect": {
+        "pcmExact": true
+      }
+    },
+    {
+      "id": "width-switch-full",
+      "file": "width-switch-full.bin",
+      "bytes": 6144,
+      "sha256": "f40d607f48cb0b8b7d3d123bb26995da90e16293b4b3baadfdaa868adc9f7189",
+      "order": "lsb",
+      "truthFile": "truth/width-switch-full.json",
+      "kind": "width-switch-full",
+      "description": "Same channel A switches 16→24 bit at frame 384 (block 2) reliable boundary; B stays 24-bit",
+      "expect": {
+        "transition": {
+          "channel": "A",
+          "frame": 384,
+          "fromWordBits": 16,
+          "toWordBits": 24
+        },
+        "pcmExact": true
+      }
+    },
+    {
+      "id": "width-switch-clip",
+      "file": "width-switch-clip.bin",
+      "bytes": 1280,
+      "sha256": "ade9cceb403c396694b3a1880f08af48b8b4881a14c1c60d9b60579610aabccd",
+      "order": "lsb",
+      "truthFile": "truth/width-switch-clip.json",
+      "kind": "width-switch-clip",
+      "description": "Mid-block excerpt (frames 32..191 of block 0) with no complete status block; auditionable, word length undetermined",
+      "expect": {
+        "interpretation": "undetermined",
+        "auditionPolicy": "clip-audition",
+        "minAudibleNonSilent": 100
+      }
+    },
+    {
+      "id": "marker-hisame",
+      "file": "marker-hisame.bin",
+      "bytes": 4608,
+      "sha256": "04b2af2522f5f3197b4f98639c52f4a100777c927937e6214fca36cf595fae98",
+      "order": "lsb",
+      "truthFile": "truth/marker-hisame.json",
+      "kind": "marker",
+      "description": "High bits identical (+16384 DC), low aux nibble marker per frame; re-exported published marker recording",
+      "expect": {
+        "pcmExact": true,
+        "markerProbeWidth": 24,
+        "markerProbeFirstFrame": 0
+      }
+    },
+    {
+      "id": "marker-published-bad",
+      "file": "marker-published-bad.bin",
+      "bytes": 4608,
+      "sha256": "0058e94ba075c17ae5bb25c1b3a0a592870e20e33b9ccab27e8f00c076690b08",
+      "order": "lsb",
+      "truthFile": "truth/marker-hisame.json",
+      "kind": "marker-canary",
+      "description": "Published marker sample with one planted V-bit lie at frame 137 A (parity re-stamped); checker must locate it",
+      "expect": {
+        "plantedDefect": {
+          "kind": "V",
+          "frame": 137,
+          "channel": "A"
+        },
+        "useTruthRef": "marker-hisame",
+        "markerProbeFirstFrame": 0
+      }
+    },
+    {
+      "id": "mute-pattern",
+      "file": "mute-pattern.bin",
+      "bytes": 3072,
+      "sha256": "46e70b00054553231b1a406dd2d41539bf49168bbc270ca3f3219423d360effa",
+      "order": "lsb",
+      "truthFile": "truth/mute-pattern.json",
+      "kind": "mute-pattern",
+      "description": "Silent zero-slot frames 100..127 and V-invalid frames 200..203",
+      "expect": {
+        "silentRange": [
+          100,
+          127
+        ],
+        "invalidRange": [
+          200,
+          203
+        ]
+      }
+    },
+    {
+      "id": "consumer-32k-16",
+      "file": "consumer-32k-16.bin",
+      "bytes": 3072,
+      "sha256": "842fba2114a32de7254c31d9202200987b90cc2ff08e18a847a4af4f4686a302",
+      "order": "lsb",
+      "truthFile": "truth/consumer-32k-16.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 32000 16-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    },
+    {
+      "id": "consumer-44100-20",
+      "file": "consumer-44100-20.bin",
+      "bytes": 3072,
+      "sha256": "47b9bf7e4ce0735c6acbaad6308615ac951bbc78c4c85cf020fa7840613a75ad",
+      "order": "lsb",
+      "truthFile": "truth/consumer-44100-20.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 44100 20-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    },
+    {
+      "id": "consumer-48000-18",
+      "file": "consumer-48000-18.bin",
+      "bytes": 3072,
+      "sha256": "32a876971961e700b8a07154b71aa87af02cf991f39922fe35b35846644ad133",
+      "order": "lsb",
+      "truthFile": "truth/consumer-48000-18.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 48000 18-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    },
+    {
+      "id": "consumer-96000-24",
+      "file": "consumer-96000-24.bin",
+      "bytes": 3072,
+      "sha256": "126a05cb9c337718a0a51f422b38812bc45f617261493cb99f24dc28d47eb0e7",
+      "order": "lsb",
+      "truthFile": "truth/consumer-96000-24.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 96000 24-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    },
+    {
+      "id": "consumer-192000-24",
+      "file": "consumer-192000-24.bin",
+      "bytes": 3072,
+      "sha256": "65259d3454112621a8457924660a7cc4c39ea1a66d65075212254c16afc879b4",
+      "order": "lsb",
+      "truthFile": "truth/consumer-192000-24.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 192000 24-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    },
+    {
+      "id": "professional-44100-20",
+      "file": "professional-44100-20.bin",
+      "bytes": 3072,
+      "sha256": "8201137e227435928c8afacf64fb2e38a0363429d96c03658bccb99704c02c49",
+      "order": "lsb",
+      "truthFile": "truth/professional-44100-20.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 44100 20-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    },
+    {
+      "id": "professional-48000-16",
+      "file": "professional-48000-16.bin",
+      "bytes": 3072,
+      "sha256": "953173ffb432466bf8aeaab070018e843c7afdd339094c0c2250c739dd7718a8",
+      "order": "lsb",
+      "truthFile": "truth/professional-48000-16.json",
+      "kind": "mutable-matrix",
+      "mutable": true,
+      "description": "Rate/width mutation fixture undefined 48000 16-bit",
+      "expect": {
+        "mutationLocalization": true
+      }
+    }
+  ]
+}

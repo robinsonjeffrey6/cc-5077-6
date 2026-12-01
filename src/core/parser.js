@@ -48,12 +48,21 @@ export const DEFAULT_POLICY = Object.freeze({
   unknownStatus: 'mute', // no status for this block yet: 'mute' | 'pass'
   corruptStatus: 'mute', // this block's status was unreliable: 'mute' | 'hold'
   fallbackWordBits: 24,
+  // Width used only to audition a capture that contains no complete status
+  // block (a mid-block clip). It is always labelled provisional; it must
+  // never be reported as a confirmed word length.
+  provisionalWordBits: 24,
 });
 
 export const POLICIES = Object.freeze([
-  { id: 'broadcast-safe', label: 'Broadcast-safe (frame mask)', invalid: 'mute', parity: 'mute', unknownStatus: 'mute', corruptStatus: 'hold', fallbackWordBits: 24 },
-  { id: 'strict', label: 'Strict (reject bad blocks)', invalid: 'mute', parity: 'mute', unknownStatus: 'mute', corruptStatus: 'mute', fallbackWordBits: 24 },
-  { id: 'rough-pass', label: 'Rough pass (flag only)', invalid: 'pass', parity: 'pass', unknownStatus: 'pass', corruptStatus: 'hold', fallbackWordBits: 24 },
+  { id: 'broadcast-safe', label: 'Broadcast-safe (frame mask)', invalid: 'mute', parity: 'mute', unknownStatus: 'mute', corruptStatus: 'hold', fallbackWordBits: 24, provisionalWordBits: 24 },
+  { id: 'strict', label: 'Strict (reject bad blocks)', invalid: 'mute', parity: 'mute', unknownStatus: 'mute', corruptStatus: 'mute', fallbackWordBits: 24, provisionalWordBits: 24 },
+  { id: 'rough-pass', label: 'Rough pass (flag only)', invalid: 'pass', parity: 'pass', unknownStatus: 'pass', corruptStatus: 'hold', fallbackWordBits: 24, provisionalWordBits: 24 },
+  // Audition a status-less mid-block clip: real V/parity faults are still
+  // muted, but frames with no assembled status block are decoded at the
+  // provisional width so the clip can be listened to. The interpretation stays
+  // 'undetermined' in the result and the UI must say so.
+  { id: 'clip-audition', label: 'Clip audition (provisional width; interpretation undetermined)', invalid: 'mute', parity: 'mute', unknownStatus: 'pass', corruptStatus: 'hold', fallbackWordBits: 24, provisionalWordBits: 24 },
 ]);
 
 export function policyById(id) {
@@ -262,17 +271,119 @@ export function parseBaseband(bytes, options = {}) {
 
   // ---- Pass 2: word length + policy -------------------------------------
   const wordBitsOf = (st) => (st && WORD_LENGTHS.includes(st.wordBits) ? st.wordBits : policy.fallbackWordBits);
+  const provisionalBits = WORD_LENGTHS.includes(policy.provisionalWordBits) ? policy.provisionalWordBits : policy.fallbackWordBits;
   let paddingIssues = 0;
+
+  // Resolve, per channel and per block index, the word length that may be
+  // applied. The rule is strict: a new word length is released only when a
+  // *complete, reliable* status block is reached at its Z boundary. An
+  // unreliable block holds the previous confirmed width (carry-forward); a
+  // Z-opened but incomplete trailing block inherits the preceding reliable
+  // block; frames with blockIndex -1 (a mid-block excerpt with no Z and no
+  // assembled status in the capture) get only a PROVISIONAL width and are
+  // flagged 'undetermined' — they may be auditioned but never interpreted as
+  // a confirmed word length.
+  const blockFrameRange = new Map();
+  const blockIndexOrder = [];
+  for (const rf of rawFrames) {
+    if (!blockFrameRange.has(rf.blockIndex)) {
+      blockFrameRange.set(rf.blockIndex, { first: rf.index, last: rf.index, count: 0 });
+      blockIndexOrder.push(rf.blockIndex);
+    }
+    const range = blockFrameRange.get(rf.blockIndex);
+    range.last = rf.index;
+    range.count++;
+  }
+
+  const widthByBlock = { A: new Map(), B: new Map() };
+  const wordLengthPlan = { provisionalWordBits: provisionalBits, channels: { A: null, B: null } };
+
+  for (const ch of ['A', 'B']) {
+    const segments = [];
+    const transitions = [];
+    let undetermined = null;
+    let lastConfirmed = null; // { blockIndex, wordBits }
+
+    const markUndetermined = (bi, range, reason) => {
+      if (!undetermined) {
+        undetermined = { blockIndex: bi, firstFrame: range.first, lastFrame: range.last, frameCount: range.count, reason };
+      }
+    };
+
+    for (const bi of blockIndexOrder) {
+      const range = blockFrameRange.get(bi);
+      const rec = blockMap[ch].get(bi);
+
+      if (bi === -1) {
+        segments.push({ blockIndex: -1, firstFrame: range.first, lastFrame: range.last, frameCount: range.count, wordBits: provisionalBits, state: 'provisional', status: null });
+        markUndetermined(-1, range, 'mid-block excerpt: no Z boundary and no complete status block in capture');
+        widthByBlock[ch].set(-1, segments[segments.length - 1]);
+        continue;
+      }
+
+      if (rec && rec.reliable && rec.status && WORD_LENGTHS.includes(rec.status.wordBits)) {
+        const wb = rec.status.wordBits;
+        if (lastConfirmed && lastConfirmed.wordBits !== wb) {
+          transitions.push({
+            channel: ch,
+            blockIndex: bi,
+            boundaryFrame: rec.startFrame,
+            fromWordBits: lastConfirmed.wordBits,
+            toWordBits: wb,
+            adopted: true,
+            basis: 'reliable-complete-block-boundary',
+          });
+        }
+        lastConfirmed = { blockIndex: bi, wordBits: wb };
+        const seg = { blockIndex: bi, firstFrame: rec.startFrame, lastFrame: rec.endFrame, wordBits: wb, state: 'established', status: rec.status, reliable: true };
+        segments.push(seg);
+        widthByBlock[ch].set(bi, seg);
+        continue;
+      }
+
+      if (rec) {
+        // Complete but unreliable block: its own declared width is never
+        // adopted; hold the last confirmed width (or stay provisional).
+        const wb = lastConfirmed ? lastConfirmed.wordBits : provisionalBits;
+        const seg = {
+          blockIndex: bi, firstFrame: rec.startFrame, lastFrame: rec.endFrame, wordBits: wb,
+          state: lastConfirmed ? 'carried' : 'provisional', status: rec.effectiveStatus, reliable: false,
+          declaredWordBits: rec.status?.wordBits ?? null,
+        };
+        segments.push(seg);
+        widthByBlock[ch].set(bi, seg);
+        if (!lastConfirmed) markUndetermined(bi, range, 'first status block is unreliable: no confirmed word length');
+        continue;
+      }
+
+      // A Z-opened block that never reached 192 frames (truncated tail): no
+      // record, but the preceding reliable block still defines the width.
+      const wb = lastConfirmed ? lastConfirmed.wordBits : provisionalBits;
+      const seg = {
+        blockIndex: bi, firstFrame: range.first, lastFrame: range.last, frameCount: range.count,
+        wordBits: wb, state: lastConfirmed ? 'carried' : 'provisional', status: null, incomplete: true,
+      };
+      segments.push(seg);
+      widthByBlock[ch].set(bi, seg);
+      if (!lastConfirmed) markUndetermined(bi, range, 'incomplete block and no preceding reliable status');
+    }
+
+    wordLengthPlan.channels[ch] = { segments, transitions, undetermined };
+  }
 
   const frames = rawFrames.map((rf) => {
     const recA = blockMap.A.get(rf.blockIndex);
     const recB = blockMap.B.get(rf.blockIndex);
-    const statusA = recA ? recA.effectiveStatus : null;
-    const statusB = recB ? recB.effectiveStatus : null;
+    const segA = widthByBlock.A.get(rf.blockIndex);
+    const segB = widthByBlock.B.get(rf.blockIndex);
+    const statusA = segA?.status ?? (recA ? recA.effectiveStatus : null);
+    const statusB = segB?.status ?? (recB ? recB.effectiveStatus : null);
     const reliableA = recA ? recA.reliable : false;
     const reliableB = recB ? recB.reliable : false;
-    const wbA = wordBitsOf(statusA);
-    const wbB = wordBitsOf(statusB);
+    const wbA = segA?.wordBits ?? wordBitsOf(statusA);
+    const wbB = segB?.wordBits ?? wordBitsOf(statusB);
+    const wlStateA = segA?.state ?? 'provisional';
+    const wlStateB = segB?.state ?? 'provisional';
     const auxA = auxOf(rf.a.slot24, wbA);
     const auxB = auxOf(rf.b.slot24, wbB);
     const padA = paddingIsClean(rf.a.slot24, wbA);
@@ -290,9 +401,10 @@ export function parseBaseband(bytes, options = {}) {
       },
       status: { A: statusA, B: statusB },
       statusReliable: { A: reliableA, B: reliableB },
+      wordLengthState: { A: wlStateA, B: wlStateB },
       channels: {
-        A: applyPolicy({ f: rf.a, status: statusA, statusReliable: reliableA, wordBits: wbA, paddingClean: padA, aux: auxA }, policy),
-        B: applyPolicy({ f: rf.b, status: statusB, statusReliable: reliableB, wordBits: wbB, paddingClean: padB, aux: auxB }, policy),
+        A: applyPolicy({ f: rf.a, status: statusA, statusReliable: reliableA, wordBits: wbA, wordLengthState: wlStateA, paddingClean: padA, aux: auxA }, policy),
+        B: applyPolicy({ f: rf.b, status: statusB, statusReliable: reliableB, wordBits: wbB, wordLengthState: wlStateB, paddingClean: padB, aux: auxB }, policy),
       },
     };
   });
@@ -324,6 +436,7 @@ export function parseBaseband(bytes, options = {}) {
     stats,
     frames,
     blocks: blockRecords,
+    wordLengthPlan,
     activeStatus: { A: lastReliable.A, B: lastReliable.B },
     wordBits: { A: wordBitsOf(lastReliable.A), B: wordBitsOf(lastReliable.B) },
   };
@@ -344,7 +457,7 @@ function rawView(word, f, aux) {
   };
 }
 
-function applyPolicy({ f, status, statusReliable, wordBits, paddingClean, aux }, policy) {
+function applyPolicy({ f, status, statusReliable, wordBits, wordLengthState = 'established', paddingClean, aux }, policy) {
   const issues = [];
   if (!f.parityOk) issues.push('parity');
   if (f.validity) issues.push('validity');
@@ -372,6 +485,8 @@ function applyPolicy({ f, status, statusReliable, wordBits, paddingClean, aux },
     muted,
     issues,
     wordBits,
+    wordLengthState,
+    interpretation: wordLengthState === 'provisional' ? 'undetermined' : wordLengthState,
     declaredValid: !f.validity,
     auxLeak: aux !== 0,
     paddingLeak: !paddingClean,
@@ -398,13 +513,15 @@ export function repolicy(parsed, policyOverride) {
   const frames = parsed.frames.map((fr) => {
     const wbA = fr.channels.A.wordBits;
     const wbB = fr.channels.B.wordBits;
+    const wlA = fr.channels.A.wordLengthState ?? 'established';
+    const wlB = fr.channels.B.wordLengthState ?? 'established';
     const rA = fr.raw.A;
     const rB = fr.raw.B;
     return {
       ...fr,
       channels: {
-        A: applyPolicy({ f: fieldsFromRaw(rA), status: fr.status.A, statusReliable: fr.statusReliable.A, wordBits: wbA, paddingClean: !fr.channels.A.paddingLeak, aux: rA.aux }, policy),
-        B: applyPolicy({ f: fieldsFromRaw(rB), status: fr.status.B, statusReliable: fr.statusReliable.B, wordBits: wbB, paddingClean: !fr.channels.B.paddingLeak, aux: rB.aux }, policy),
+        A: applyPolicy({ f: fieldsFromRaw(rA), status: fr.status.A, statusReliable: fr.statusReliable.A, wordBits: wbA, wordLengthState: wlA, paddingClean: !fr.channels.A.paddingLeak, aux: rA.aux }, policy),
+        B: applyPolicy({ f: fieldsFromRaw(rB), status: fr.status.B, statusReliable: fr.statusReliable.B, wordBits: wbB, wordLengthState: wlB, paddingClean: !fr.channels.B.paddingLeak, aux: rB.aux }, policy),
       },
     };
   });

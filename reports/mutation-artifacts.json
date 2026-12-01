@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-01T21:56:25.123Z",
+  "artifacts": [
+    {
+      "sample": "consumer-32k-16",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-32k-16-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-32k-16",
+      "cBitIndex": 120,
+      "file": "reports/mutations/consumer-32k-16-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-32k-16",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-32k-16-cbit25-rawflip.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-44100-20",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-44100-20-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-44100-20",
+      "cBitIndex": 120,
+      "file": "reports/mutations/consumer-44100-20-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-44100-20",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-44100-20-cbit25-rawflip.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-48000-18",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-48000-18-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-48000-18",
+      "cBitIndex": 120,
+      "file": "reports/mutations/consumer-48000-18-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-48000-18",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-48000-18-cbit25-rawflip.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-96000-24",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-96000-24-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-96000-24",
+      "cBitIndex": 120,
+      "file": "reports/mutations/consumer-96000-24-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-96000-24",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-96000-24-cbit25-rawflip.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-192000-24",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-192000-24-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-192000-24",
+      "cBitIndex": 120,
+      "file": "reports/mutations/consumer-192000-24-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "consumer-192000-24",
+      "cBitIndex": 25,
+      "file": "reports/mutations/consumer-192000-24-cbit25-rawflip.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "professional-44100-20",
+      "cBitIndex": 25,
+      "file": "reports/mutations/professional-44100-20-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "professional-44100-20",
+      "cBitIndex": 120,
+      "file": "reports/mutations/professional-44100-20-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "professional-44100-20",
+      "cBitIndex": 25,
+      "file": "reports/mutations/professional-44100-20-cbit25-rawflip.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "professional-48000-16",
+      "cBitIndex": 25,
+      "file": "reports/mutations/professional-48000-16-cbit25-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "professional-48000-16",
+      "cBitIndex": 120,
+      "file": "reports/mutations/professional-48000-16-cbit120-parityfixed.bin",
+      "bytes": 3072
+    },
+    {
+      "sample": "professional-48000-16",
+      "cBitIndex": 25,
+      "file": "reports/mutations/professional-48000-16-cbit25-rawflip.bin",
+      "bytes": 3072
+    }
+  ]
+}

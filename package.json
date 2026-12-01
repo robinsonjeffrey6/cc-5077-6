@@ -10,6 +10,11 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test \"tests/**/*.test.js\"",
     "test:ui": "playwright test",
+    "examples": "node tools/format-examples.mjs",
+    "samples:build": "node tools/maintain.mjs build",
+    "samples:check": "node tools/maintain.mjs verify",
+    "samples:mutate": "node tools/maintain.mjs mutate",
+    "maintain": "node tools/maintain.mjs all",
     "cli": "node src/cli/aes3.js"
   },
   "devDependencies": {

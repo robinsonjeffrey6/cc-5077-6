@@ -1,0 +1,21 @@
+{
+  "id": "width-switch-clip",
+  "kind": "width-switch-clip",
+  "mode": "consumer",
+  "sampleRate": 48000,
+  "provenance": {
+    "source": "width-switch-full.bin",
+    "frameRange": [
+      32,
+      192
+    ],
+    "sourceBlock": 0
+  },
+  "frames": 160,
+  "order": "lsb",
+  "note": "mid-block excerpt: no Z preamble and fewer than 192 C bits per channel; word length is not determinable from the clip alone",
+  "outOfBandTrueWidth": {
+    "A": 16,
+    "B": 24
+  }
+}

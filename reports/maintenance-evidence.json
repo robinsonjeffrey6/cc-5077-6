@@ -1,0 +1,3391 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-01T22:01:16.946Z",
+  "root": "/workspace",
+  "ok": true,
+  "errors": [],
+  "samples": [
+    {
+      "id": "canonical-format",
+      "kind": "canonical",
+      "file": "canonical-format.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      }
+    },
+    {
+      "id": "width-switch-full",
+      "kind": "width-switch-full",
+      "file": "width-switch-full.bin",
+      "bytes": 6144,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 768,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 4,
+          "B": 4
+        },
+        "reliable": {
+          "A": 4,
+          "B": 4
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [
+            {
+              "channel": "A",
+              "blockIndex": 2,
+              "boundaryFrame": 384,
+              "fromWordBits": 16,
+              "toWordBits": 24,
+              "adopted": true,
+              "basis": "reliable-complete-block-boundary"
+            }
+          ],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": [
+          "word-length-transition"
+        ]
+      },
+      "truth": {
+        "pcmChecked": 1536,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 1536,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "transitionCheck": {
+        "expected": {
+          "channel": "A",
+          "frame": 384,
+          "fromWordBits": 16,
+          "toWordBits": 24
+        },
+        "found": {
+          "channel": "A",
+          "blockIndex": 2,
+          "boundaryFrame": 384,
+          "fromWordBits": 16,
+          "toWordBits": 24,
+          "adopted": true,
+          "basis": "reliable-complete-block-boundary"
+        },
+        "ok": true
+      }
+    },
+    {
+      "id": "width-switch-clip",
+      "kind": "width-switch-clip",
+      "file": "width-switch-clip.bin",
+      "bytes": 1280,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 160,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 0,
+          "B": 0
+        },
+        "reliable": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": {
+            "blockIndex": -1,
+            "firstFrame": 0,
+            "lastFrame": 159,
+            "frameCount": 160,
+            "reason": "mid-block excerpt: no Z boundary and no complete status block in capture"
+          },
+          "B": {
+            "blockIndex": -1,
+            "firstFrame": 0,
+            "lastFrame": 159,
+            "frameCount": 160,
+            "reason": "mid-block excerpt: no Z boundary and no complete status block in capture"
+          }
+        },
+        "anomalyCodes": [
+          "word-length-undetermined",
+          "word-length-undetermined",
+          "block-outside"
+        ]
+      },
+      "clip": {
+        "ok": true,
+        "allProvisionalWidths": true,
+        "noWordLengthTransition": true,
+        "undetermined": true,
+        "audibleNonSilentFrames": 160,
+        "requiredMin": 100,
+        "reason": null
+      }
+    },
+    {
+      "id": "marker-hisame",
+      "kind": "marker",
+      "file": "marker-hisame.bin",
+      "bytes": 4608,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 576,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 3,
+          "B": 3
+        },
+        "reliable": {
+          "A": 3,
+          "B": 3
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 1152,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 1152,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "markerProbe24": {
+        "frame": 0,
+        "channel": "A",
+        "lowMarkerNibble": 3
+      }
+    },
+    {
+      "id": "marker-published-bad",
+      "kind": "marker-canary",
+      "file": "marker-published-bad.bin",
+      "bytes": 4608,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 576,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 1,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 3,
+          "B": 3
+        },
+        "reliable": {
+          "A": 3,
+          "B": 3
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": [
+          "validity"
+        ]
+      },
+      "truth": {
+        "pcmChecked": 1152,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 1152,
+        "validityMismatches": 1,
+        "firstValidity": {
+          "frame": 137,
+          "channel": "A",
+          "expected": 0,
+          "actual": 1
+        },
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": false
+      },
+      "canary": {
+        "planted": {
+          "kind": "V",
+          "frame": 137,
+          "channel": "A"
+        },
+        "located": {
+          "frame": 137,
+          "channel": "A",
+          "expected": 0,
+          "actual": 1
+        },
+        "detected": true
+      },
+      "markerProbe24": {
+        "frame": 0,
+        "channel": "A",
+        "lowMarkerNibble": 3
+      }
+    },
+    {
+      "id": "mute-pattern",
+      "kind": "mute-pattern",
+      "file": "mute-pattern.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 4,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": [
+          "validity"
+        ]
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mute": {
+        "ok": true,
+        "silentRange": [
+          100,
+          127
+        ],
+        "silentSamplesZero": true,
+        "invalidRange": [
+          200,
+          203
+        ],
+        "vFlagsCorrect": true,
+        "allMuted": true,
+        "invalidFrameCount": 4,
+        "expectedInvalidFrames": 4
+      }
+    },
+    {
+      "id": "consumer-32k-16",
+      "kind": "mutable-matrix",
+      "file": "consumer-32k-16.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "not indicated",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "not indicated",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "consumer-44100-20",
+      "kind": "mutable-matrix",
+      "file": "consumer-44100-20.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "consumer-48000-18",
+      "kind": "mutable-matrix",
+      "file": "consumer-48000-18.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 18
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "consumer-96000-24",
+      "kind": "mutable-matrix",
+      "file": "consumer-96000-24.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "96 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "96 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "88.2 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "88.2 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "96 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "96 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "96 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "96 kHz",
+            "decodedWordBits": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "consumer-192000-24",
+      "kind": "mutable-matrix",
+      "file": "consumer-192000-24.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "192 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "192 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "176.4 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "176.4 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "192 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "192 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "192 kHz",
+            "decodedWordBits": 24
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "192 kHz",
+            "decodedWordBits": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "professional-44100-20",
+      "kind": "mutable-matrix",
+      "file": "professional-44100-20.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "32 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "44.1 kHz",
+            "decodedWordBits": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "professional-48000-16",
+      "kind": "mutable-matrix",
+      "file": "professional-48000-16.bin",
+      "bytes": 3072,
+      "sha256Match": true,
+      "checks": [],
+      "parse": {
+        "frames": 384,
+        "order": "lsb",
+        "skippedBytes": 0,
+        "parityErrors": 0,
+        "invalidFrames": 0,
+        "statusCrcErrors": 0,
+        "blocks": {
+          "A": 2,
+          "B": 2
+        },
+        "reliable": {
+          "A": 2,
+          "B": 2
+        }
+      },
+      "rebuild": {
+        "identical": true,
+        "firstMismatchFrame": -1,
+        "fieldMismatches": {}
+      },
+      "interpretation": {
+        "transitions": {
+          "A": [],
+          "B": []
+        },
+        "undetermined": {
+          "A": null,
+          "B": null
+        },
+        "anomalyCodes": []
+      },
+      "truth": {
+        "pcmChecked": 768,
+        "pcmMismatches": 0,
+        "firstPcm": null,
+        "validityChecked": 768,
+        "validityMismatches": 0,
+        "firstValidity": null,
+        "statusMismatches": 0,
+        "firstStatus": null,
+        "ok": true
+      },
+      "mutation": {
+        "ok": true,
+        "caseCount": 10,
+        "locatedCount": 10,
+        "results": [
+          {
+            "cBitIndex": 0,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": true,
+            "crcOk": true,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 0,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 0,
+              "byteIndex": 0,
+              "bitIndex": 0,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": true,
+            "decodedFs": "not indicated",
+            "decodedWordBits": null
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 7,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 7,
+              "byteIndex": 0,
+              "bitIndex": 7,
+              "expected": 1,
+              "actual": 0
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "not indicated",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 25,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 25,
+              "byteIndex": 3,
+              "bitIndex": 1,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 40,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 40,
+              "byteIndex": 5,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": true,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 0,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 16
+          },
+          {
+            "cBitIndex": 120,
+            "fixParity": false,
+            "injected": "C",
+            "located": true,
+            "firstMismatch": {
+              "cBitIndex": 120,
+              "byteIndex": 15,
+              "bitIndex": 0,
+              "expected": 0,
+              "actual": 1
+            },
+            "parityErrors": 1,
+            "blockReliable": false,
+            "crcOk": false,
+            "decodedFs": "48 kHz",
+            "decodedWordBits": 16
+          }
+        ]
+      }
+    }
+  ],
+  "mutationMatrix": [
+    {
+      "id": "consumer-32k-16",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "not indicated",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "not indicated",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 16
+        }
+      ]
+    },
+    {
+      "id": "consumer-44100-20",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        }
+      ]
+    },
+    {
+      "id": "consumer-48000-18",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 18
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 18
+        }
+      ]
+    },
+    {
+      "id": "consumer-96000-24",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "96 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "96 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "88.2 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "88.2 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "96 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "96 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "96 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "96 kHz",
+          "decodedWordBits": 24
+        }
+      ]
+    },
+    {
+      "id": "consumer-192000-24",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "192 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "192 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "176.4 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "176.4 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "192 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "192 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "192 kHz",
+          "decodedWordBits": 24
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "192 kHz",
+          "decodedWordBits": 24
+        }
+      ]
+    },
+    {
+      "id": "professional-44100-20",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "32 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "44.1 kHz",
+          "decodedWordBits": 20
+        }
+      ]
+    },
+    {
+      "id": "professional-48000-16",
+      "ok": true,
+      "results": [
+        {
+          "cBitIndex": 0,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": true,
+          "crcOk": true,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 0,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 0,
+            "byteIndex": 0,
+            "bitIndex": 0,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": true,
+          "decodedFs": "not indicated",
+          "decodedWordBits": null
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 7,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 7,
+            "byteIndex": 0,
+            "bitIndex": 7,
+            "expected": 1,
+            "actual": 0
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "not indicated",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 25,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 25,
+            "byteIndex": 3,
+            "bitIndex": 1,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 40,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 40,
+            "byteIndex": 5,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": true,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 0,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 16
+        },
+        {
+          "cBitIndex": 120,
+          "fixParity": false,
+          "injected": "C",
+          "located": true,
+          "firstMismatch": {
+            "cBitIndex": 120,
+            "byteIndex": 15,
+            "bitIndex": 0,
+            "expected": 0,
+            "actual": 1
+          },
+          "parityErrors": 1,
+          "blockReliable": false,
+          "crcOk": false,
+          "decodedFs": "48 kHz",
+          "decodedWordBits": 16
+        }
+      ]
+    }
+  ],
+  "docFigures": {
+    "ok": true,
+    "docPresent": true,
+    "missing": []
+  },
+  "summary": {
+    "sampleCount": 13,
+    "checksumMatched": 13,
+    "mutationCases": 70,
+    "mutationLocated": 70,
+    "docFiguresOk": true,
+    "canariesDetected": 1
+  }
+}
