@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AES3 / IEC 60958 Subframe Audio Monitor</title>
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">◉</span>
+          <span class="brand-name">Subframe Audio Monitor</span>
+          <span class="brand-sub">AES3 · IEC 60958 baseband</span>
+        </div>
+        <div class="transport">
+          <span class="clock" id="clock">48.0 kHz</span>
+          <span class="badge" id="transport-state">idle</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Source &amp; subframe mode</h2>
+
+          <div class="field">
+            <label for="mode">Subframe mode</label>
+            <select id="mode">
+              <option value="consumer">Consumer (S/PDIF / IEC 60958-3)</option>
+              <option value="professional">Professional (AES3 / IEC 60958-4)</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="wordBits">Sample word length</label>
+              <select id="wordBits">
+                <option value="16">16-bit</option>
+                <option value="18">18-bit</option>
+                <option value="20">20-bit</option>
+                <option value="24" selected>24-bit</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sampleRate">Sample rate</label>
+              <select id="sampleRate">
+                <option value="32000">32 kHz</option>
+                <option value="44100">44.1 kHz</option>
+                <option value="48000" selected>48 kHz</option>
+                <option value="96000">96 kHz</option>
+                <option value="192000">192 kHz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="blocks">Blocks</label>
+              <input id="blocks" type="number" min="1" max="64" value="6" />
+            </div>
+            <div class="field">
+              <label for="amplitude">Level</label>
+              <input id="amplitude" type="range" min="0.05" max="0.95" step="0.05" value="0.5" />
+            </div>
+          </div>
+
+          <fieldset class="faults">
+            <legend>Fault injection</legend>
+            <label class="check"><input id="fault-parity" type="checkbox" /> Parity error (ch A, frame 200)</label>
+            <label class="check"><input id="fault-validity" type="checkbox" /> Invalid V bit (frames 300–319)</label>
+            <label class="check"><input id="fault-crc" type="checkbox" /> Status CRC corrupt (professional, block 2)</label>
+            <label class="check"><input id="fault-status" type="checkbox" /> Unknown status field (ch A, reserved code)</label>
+            <label class="check"><input id="fault-truncate" type="checkbox" /> Truncate trailing block</label>
+          </fieldset>
+
+          <div class="field">
+            <label for="policy">Recovery policy</label>
+            <select id="policy">
+              <option value="broadcast-safe">Broadcast-safe (frame mask)</option>
+              <option value="strict">Strict (reject bad blocks)</option>
+              <option value="rough-pass">Rough pass (flag only)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="storage">Byte order in capture</label>
+            <select id="storage">
+              <option value="auto">Auto-detect</option>
+              <option value="lsb">Little-endian subframe</option>
+              <option value="msb">Big-endian subframe</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button id="load-demo" class="primary">Load demo signal</button>
+            <button id="play" disabled>▶ Listen</button>
+            <button id="stop" disabled>■ Stop</button>
+            <button id="download" disabled>⤓ WAV</button>
+          </div>
+        </section>
+
+        <section class="panel status" aria-labelledby="status-title">
+          <h2 id="status-title">Channel status <span class="muted" id="status-mode"></span></h2>
+          <div class="status-columns">
+            <article class="channel-card" id="card-A">
+              <header><span class="ch-tag ch-a">A · L</span><span class="ch-sub" id="ch-sub-A">—</span></header>
+              <dl class="status-fields" id="fields-A"></dl>
+            </article>
+            <article class="channel-card" id="card-B">
+              <header><span class="ch-tag ch-b">B · R</span><span class="ch-sub" id="ch-sub-B">—</span></header>
+              <dl class="status-fields" id="fields-B"></dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel meters" aria-labelledby="meters-title">
+          <h2 id="meters-title">Reconstruction &amp; metering</h2>
+          <div class="meter-grid">
+            <div class="meter-card">
+              <div class="meter-head"><span>Channel A · left</span><span class="tone" id="tone-A">440 Hz</span></div>
+              <canvas id="canvas-A" width="420" height="120"></canvas>
+              <div class="freq" id="freq-A">—</div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-head"><span>Channel B · right</span><span class="tone" id="tone-B">660 Hz</span></div>
+              <canvas id="canvas-B" width="420" height="120"></canvas>
+              <div class="freq" id="freq-B">—</div>
+            </div>
+          </div>
+          <div class="wave-summary" id="wave-summary"></div>
+        </section>
+
+        <section class="panel integrity" aria-labelledby="integrity-title">
+          <h2 id="integrity-title">Integrity &amp; recovery cost</h2>
+          <div class="integrity-grid">
+            <div class="kpi"><span id="kpi-frames">—</span><label>frames recovered</label></div>
+            <div class="kpi"><span id="kpi-parity">—</span><label>parity errors</label></div>
+            <div class="kpi"><span id="kpi-invalid">—</span><label>invalid frames</label></div>
+            <div class="kpi"><span id="kpi-blocks">—</span><label>reliable blocks</label></div>
+            <div class="kpi"><span id="kpi-crc">—</span><label>status CRC errors</label></div>
+            <div class="kpi"><span id="kpi-skipped">—</span><label>bytes skipped</label></div>
+          </div>
+          <table class="compare" id="compare-table">
+            <thead>
+              <tr><th>Strategy</th><th>Non-silent frames</th><th>Muted frames</th><th>Energy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Frame masking</td><td id="cmp-fm-ns">—</td><td id="cmp-fm-mu">—</td><td id="cmp-fm-en">—</td></tr>
+              <tr><td>Whole-block reject</td><td id="cmp-br-ns">—</td><td id="cmp-br-mu">—</td><td id="cmp-br-en">—</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Frame masking keeps more audio but lets the error survive one block; whole-block rejection costs an entire block per fault but never passes a known-bad block.</p>
+        </section>
+
+        <section class="panel verify" aria-labelledby="verify-title">
+          <h2 id="verify-title">Round-trip verification</h2>
+          <p class="hint" id="verify-hint">Load a demo to re-encode the recovered frames and confirm the supported fields reproduce.</p>
+          <dl class="verify-fields" id="verify-fields"></dl>
+        </section>
+
+        <section class="panel raw" aria-labelledby="raw-title">
+          <h2 id="raw-title">Raw subframes <span class="muted">(inspect, never played directly)</span></h2>
+          <div class="raw-toolbar">
+            <label>first frame <input id="raw-index" type="number" min="0" value="0" /></label>
+            <span class="hint">Shows preamble, aux, 24-bit slot, V/U/C/P per channel.</span>
+          </div>
+          <pre id="raw-dump" class="raw-dump"></pre>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span id="alerts" class="alerts" role="status" aria-live="polite"></span>
+        <span class="doc">See docs/README.md for the panel workflow.</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/ui/main.js"></script>
+  </body>
+</html>

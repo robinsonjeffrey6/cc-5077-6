@@ -1,0 +1,16 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1600 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
+await page.goto('http://127.0.0.1:5173/', { waitUntil: 'networkidle' });
+await page.click('#load-demo');
+await page.waitForTimeout(600);
+await page.screenshot({ path: '/tmp/panel.png', fullPage: true });
+console.log('ERRORS:', JSON.stringify(errors, null, 2));
+console.log('transport:', await page.textContent('#transport-state'));
+console.log('kpi-frames:', await page.textContent('#kpi-frames'));
+console.log('freq-A:', await page.textContent('#freq-A'));
+console.log('freq-B:', await page.textContent('#freq-B'));
+await browser.close();

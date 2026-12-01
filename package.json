@@ -1,0 +1,19 @@
+{
+  "name": "aes3-subframe-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IEC 60958 / AES3 subframe baseband parser, channel-status decoder, and broadcast monitor panel",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:ui": "playwright test",
+    "cli": "node src/cli/aes3.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,15 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+await page.goto('http://127.0.0.1:5173/', { waitUntil: 'networkidle' });
+await page.click('#load-demo');
+await page.click('#play');
+await page.waitForTimeout(700);
+console.log('player:', JSON.stringify(await page.evaluate(() => window.__playerState())));
+await page.click('#stop');
+await page.waitForTimeout(200);
+console.log('after stop:', JSON.stringify(await page.evaluate(() => window.__playerState())));
+console.log('errors:', JSON.stringify(errors));
+await browser.close();
